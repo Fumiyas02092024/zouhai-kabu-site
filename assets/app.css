@@ -286,6 +286,16 @@ transition:opacity .3s,transform .3s var(--ease)}
 .sim-ctl output{float:right;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--s1)}
 
+/* 場中の株価（参考） */
+.qstrip{border-bottom:1px solid var(--line);background:var(--surface2);font-size:13px}
+.qstrip-in{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-top:8px;padding-bottom:8px}
+.qi b{font-weight:700;margin-right:4px}
+.qcell{white-space:nowrap}.qcell .spark{margin-left:6px}
+.flash-up{animation:flashUp 1.4s var(--ease)}.flash-down{animation:flashDown 1.4s var(--ease)}
+@keyframes flashUp{0%{background:color-mix(in srgb,var(--good) 30%,transparent)}100%{background:transparent}}
+@keyframes flashDown{0%{background:color-mix(in srgb,var(--bad) 30%,transparent)}100%{background:transparent}}
+.tile.live .ico{color:var(--s3)}
+
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:12.5px;color:var(--ink2);background:var(--surface)}
 footer .cols{display:grid;grid-template-columns:2fr 1fr;gap:24px}
 @media (max-width:720px){footer .cols{grid-template-columns:1fr}}

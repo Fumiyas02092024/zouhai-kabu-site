@@ -170,6 +170,48 @@ function paintMkt(){ var m=mkt();
 }
 paintMkt(); setInterval(paintMkt,1000);
 
+/* ---- 場中の株価（参考値。site/data/quotes.json を読む） ---- */
+var ROOT=window.__ROOT||'', QPREV={}, REL_ORDER={'コア保有':0,'サテライト保有':1,'注文中':2,'コア候補':3,'監視':4,'ベンチマーク':5};
+function yenf(v){return v==null?'—':Math.round(v).toLocaleString('ja-JP')+'円';}
+function pxf(v){return v==null?'—':(v>=1000?Math.round(v).toLocaleString('ja-JP'):(+v).toLocaleString('ja-JP',{maximumFractionDigits:1}));}
+function chgf(c){return c==null?'—':(c>0?'+':c<0?'−':'')+Math.abs(c).toFixed(2)+'%';}
+function cls(c){return c>0?'pos':c<0?'neg':'';}
+function sparkSvg(el,vals,prev){ if(!el||!vals||vals.length<2){ if(el) el.innerHTML=''; return; }
+  var ref=prev||vals[0], w=84,h=26,lo=Math.min.apply(null,vals.concat(ref)),hi=Math.max.apply(null,vals.concat(ref)),sp=(hi-lo)||1;
+  function Y(v){return (h-3-(v-lo)/sp*(h-6)).toFixed(1);}
+  var pts=vals.map(function(v,i){return (i*w/(vals.length-1)).toFixed(1)+','+Y(v)}).join(' ');
+  var c=vals[vals.length-1]>=ref?'var(--good)':'var(--bad)';
+  var base=prev?'<line x1="0" x2="'+w+'" y1="'+Y(prev)+'" y2="'+Y(prev)+'" stroke="var(--line)" stroke-dasharray="2 2"/>':'';
+  el.innerHTML=base+'<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>'; }
+function flash(el,up){ el.classList.remove('flash-up','flash-down'); void el.offsetWidth; el.classList.add(up?'flash-up':'flash-down'); }
+function applyQuotes(d){
+  var Q=d.quotes||{};
+  $$('[data-q]').forEach(function(el){ var q=Q[el.dataset.q]; if(!q) return; var f=el.dataset.qf||'both', c=q.change_pct;
+    var txt=f==='price'?pxf(q.price)+'円':f==='chg'?chgf(c):pxf(q.price)+'円 <span class="'+cls(c)+'">'+chgf(c)+'</span>';
+    el.innerHTML=txt; if(f==='chg') el.className=cls(c);
+    var k=el.dataset.q+f; if(QPREV[k]!=null&&QPREV[k]!==q.price) flash(el,q.price>QPREV[k]); QPREV[k]=q.price; });
+  $$('[data-qspark]').forEach(function(el){ var q=Q[el.dataset.qspark]; if(q) sparkSvg(el,q.spark,q.prev_close); });
+  $$('[data-qi]').forEach(function(el){ var q=(d.indices||{})[el.dataset.qi]; if(q) el.innerHTML=pxf(q.price)+' <span class="'+cls(q.change_pct)+'">'+chgf(q.change_pct)+'</span>'; });
+  var t=d.updated?d.updated.slice(11,16):'';
+  $$('[data-qupdated]').forEach(function(el){ el.textContent=' 場中の株価：'+t+' 時点（Yahoo Finance・約20分遅れ・参考値）'; });
+  $$('[data-qv=est]').forEach(function(el){ el.textContent=d.est_total==null?'—':yenf(d.est_total); });
+  $$('[data-qv=est_sub]').forEach(function(el){ if(d.est_total==null) return; var pl=d.est_total-d.initial;
+    el.innerHTML='元手比 <span class="'+cls(pl)+'">'+(pl>=0?'+':'−')+Math.abs(Math.round(pl)).toLocaleString('ja-JP')+'円</span>・'+t+' 時点'; });
+  var box=document.getElementById('qboard'); if(!box) return;
+  var rows=Object.keys(Q).map(function(k){return Object.assign({code:k},Q[k])}).sort(function(a,b){
+    var ra=REL_ORDER[a.relation], rb=REL_ORDER[b.relation]; ra=ra==null?9:ra; rb=rb==null?9:rb; return (ra-rb)||((b.change_pct||0)-(a.change_pct||0)); });
+  if(!rows.length){box.innerHTML='<p class="muted">対象銘柄がまだありません。</p>';return;}
+  box.innerHTML='<table><thead><tr><th class="l">区分</th><th class="l">銘柄</th><th>現在値</th><th>前日比</th><th>当日</th><th>時刻</th></tr></thead><tbody>'+
+    rows.map(function(r){ var rc=/コア/.test(r.relation)?'core':/サテライト/.test(r.relation)?'sat':'';
+      return '<tr><td class="l"><span class="chip '+rc+'">'+r.relation+'</span></td><td class="l"><b>'+r.code+'</b> '+(r.name||'')+'</td><td>'+pxf(r.price)+'円</td>'+
+      '<td class="'+cls(r.change_pct)+'">'+chgf(r.change_pct)+'</td><td><svg class="spark" viewBox="0 0 84 26" data-sp="'+r.code+'"></svg></td><td>'+(r.time||r.date||'')+'</td></tr>'; }).join('')+'</tbody></table>';
+  $$('svg[data-sp]',box).forEach(function(el){ var q=Q[el.dataset.sp]; sparkSvg(el,q.spark,q.prev_close); });
+}
+function loadQuotes(){ if(!document.querySelector('[data-q],[data-qi],[data-qv],#qboard')) return;
+  fetch(ROOT+'data/quotes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){ if(d) applyQuotes(d); }).catch(function(){}); }
+loadQuotes(); setInterval(function(){ if(mkt().watch&&!document.hidden) loadQuotes(); },60000);
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) loadQuotes(); });
+
 /* ---- 相対時刻 ---- */
 function rel(){ $$('time[data-rel]').forEach(function(t){ var s=(Date.now()-new Date(t.getAttribute('datetime')).getTime())/1000, out;
   if(isNaN(s)) return; if(s<60) out='たった今'; else if(s<3600) out=Math.floor(s/60)+'分前'; else if(s<86400) out=Math.floor(s/3600)+'時間前'; else out=Math.floor(s/86400)+'日前';
