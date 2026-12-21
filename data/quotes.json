@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T09:13:12+09:00",
+  "updated": "2026-12-21T09:23:18+09:00",
   "session": "前場",
   "source": "Yahoo Finance（yfinance 経由・約20分遅れ・参考値）",
   "note": "表示用の参考値。仮想口座の売買・評価の記録は IR BANK の終値で行っています。",
@@ -7,24 +7,30 @@
   "initial": 1000000,
   "indices": {
     "日経平均": {
-      "price": 60482.3515625,
-      "prev_close": 59765.9609375,
-      "date": "2026-12-18",
-      "time": null,
-      "spark": [],
-      "change_pct": 1.2
+      "price": 61281.71875,
+      "prev_close": 60482.3515625,
+      "date": "2026-12-21",
+      "time": "09:05",
+      "spark": [
+        61329.46,
+        61281.72
+      ],
+      "change_pct": 1.32
     }
   },
   "quotes": {
     "1306": {
       "name": "TOPIX連動ETF",
       "relation": "ベンチマーク",
-      "price": 404.29998779296875,
-      "prev_close": 400.70001220703125,
-      "date": "2026-12-18",
-      "time": null,
-      "spark": [],
-      "change_pct": 0.9
+      "price": 410.70001220703125,
+      "prev_close": 404.29998779296875,
+      "date": "2026-12-21",
+      "time": "09:05",
+      "spark": [
+        410.4,
+        410.8
+      ],
+      "change_pct": 1.58
     }
   }
 }
