@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T09:16:38+09:00",
+  "updated": "2026-12-23T09:27:12+09:00",
   "session": "前場",
   "source": "Yahoo Finance（yfinance 経由・約20分遅れ・参考値）",
   "note": "表示用の参考値。仮想口座の売買・評価の記録は IR BANK の終値で行っています。",
@@ -7,28 +7,32 @@
   "initial": 1000000,
   "indices": {
     "日経平均": {
-      "price": 60782.71875,
+      "price": 60718.80078125,
       "prev_close": 61438.76171875,
       "date": "2026-12-23",
-      "time": "09:00",
+      "time": "09:10",
       "spark": [
-        60754.12
+        60742.27,
+        60706.14,
+        60711.28
       ],
-      "change_pct": -1.07
+      "change_pct": -1.17
     }
   },
   "quotes": {
     "1306": {
       "name": "TOPIX連動ETF",
       "relation": "ベンチマーク",
-      "price": 412.29998779296875,
+      "price": 412.1000061035156,
       "prev_close": 404.29998779296875,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:10",
       "spark": [
-        412.3
+        412.3,
+        412.2,
+        412.1
       ],
-      "change_pct": 1.98
+      "change_pct": 1.93
     },
     "3422": {
       "name": "J-MAX",
@@ -43,26 +47,30 @@
     "3168": {
       "name": "MERF",
       "relation": "監視",
-      "price": 818.0,
+      "price": 820.0,
       "prev_close": 818.0,
       "date": "2026-12-23",
-      "time": "09:00",
+      "time": "09:10",
       "spark": [
-        818.0
+        818.0,
+        825.0,
+        820.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.24
     },
     "4222": {
       "name": "児玉化学工業",
       "relation": "監視",
-      "price": 596.0,
+      "price": 601.0,
       "prev_close": 596.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:10",
       "spark": [
-        596.0
+        602.0,
+        603.0,
+        602.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.84
     },
     "6518": {
       "name": "三相電機",
@@ -87,14 +95,16 @@
     "5817": {
       "name": "JMACS",
       "relation": "監視",
-      "price": 999.0,
+      "price": 1015.0,
       "prev_close": 999.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:10",
       "spark": [
-        999.0
+        999.0,
+        1000.0,
+        1015.0
       ],
-      "change_pct": 0.0
+      "change_pct": 1.6
     },
     "556A": {
       "name": "犬猫生活",
@@ -109,36 +119,37 @@
     "7719": {
       "name": "東京衡機",
       "relation": "監視",
-      "price": 296.0,
+      "price": 297.0,
       "prev_close": 296.0,
       "date": "2026-12-23",
-      "time": "09:00",
+      "time": "09:10",
       "spark": [
+        297.0,
         296.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.34
     },
     "7363": {
       "name": "ベビーカレンダー",
       "relation": "監視",
-      "price": 1421.0,
-      "prev_close": 1411.0,
-      "date": "2026-12-22",
+      "price": 1405.0,
+      "prev_close": 1421.0,
+      "date": "2026-12-23",
       "time": null,
       "spark": [],
-      "change_pct": 0.71
+      "change_pct": -1.13
     },
     "6858": {
       "name": "小野測器",
       "relation": "監視",
-      "price": 757.0,
+      "price": 759.0,
       "prev_close": 757.0,
       "date": "2026-12-23",
       "time": "09:00",
       "spark": [
-        757.0
+        759.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.26
     },
     "3802": {
       "name": "エコミック",
@@ -153,22 +164,29 @@
     "3793": {
       "name": "ドリコム",
       "relation": "監視",
-      "price": 435.0,
-      "prev_close": 441.0,
-      "date": "2026-12-22",
-      "time": null,
-      "spark": [],
-      "change_pct": -1.36
+      "price": 434.0,
+      "prev_close": 435.0,
+      "date": "2026-12-23",
+      "time": "09:10",
+      "spark": [
+        435.0,
+        432.0,
+        434.0
+      ],
+      "change_pct": -0.23
     },
     "3913": {
       "name": "GreenBee",
       "relation": "監視",
-      "price": 740.0,
-      "prev_close": 727.0,
-      "date": "2026-12-22",
-      "time": null,
-      "spark": [],
-      "change_pct": 1.79
+      "price": 739.0,
+      "prev_close": 740.0,
+      "date": "2026-12-23",
+      "time": "09:05",
+      "spark": [
+        737.0,
+        739.0
+      ],
+      "change_pct": -0.14
     },
     "3904": {
       "name": "カヤック",
@@ -193,24 +211,29 @@
     "6928": {
       "name": "エノモト",
       "relation": "監視",
-      "price": 2925.0,
+      "price": 2953.0,
       "prev_close": 2925.0,
       "date": "2026-12-23",
-      "time": "09:00",
+      "time": "09:10",
       "spark": [
-        2925.0
+        2925.0,
+        2950.0,
+        2953.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.96
     },
     "6149": {
       "name": "小田原エンジニアリング",
       "relation": "監視",
-      "price": 2207.0,
-      "prev_close": 2340.0,
-      "date": "2026-12-22",
-      "time": null,
-      "spark": [],
-      "change_pct": -5.68
+      "price": 2200.0,
+      "prev_close": 2207.0,
+      "date": "2026-12-23",
+      "time": "09:10",
+      "spark": [
+        2206.0,
+        2200.0
+      ],
+      "change_pct": -0.32
     },
     "3640": {
       "name": "電算",
@@ -245,26 +268,27 @@
     "3246": {
       "name": "コーセーアールイー",
       "relation": "監視",
-      "price": 625.0,
+      "price": 620.0,
       "prev_close": 625.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:05",
       "spark": [
-        625.0
+        620.0
       ],
-      "change_pct": 0.0
+      "change_pct": -0.8
     },
     "9344": {
       "name": "アクシスコンサルティング",
       "relation": "監視",
-      "price": 1583.0,
+      "price": 1571.0,
       "prev_close": 1583.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:05",
       "spark": [
-        1583.0
+        1583.0,
+        1571.0
       ],
-      "change_pct": 0.0
+      "change_pct": -0.76
     },
     "3918": {
       "name": "PCIソリューションズ",
@@ -279,60 +303,66 @@
     "1847": {
       "name": "イチケン",
       "relation": "注文中",
-      "price": 3305.0,
+      "price": 3330.0,
       "prev_close": 3305.0,
       "date": "2026-12-23",
-      "time": "09:00",
+      "time": "09:05",
       "spark": [
-        3305.0
+        3305.0,
+        3330.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.76
     },
     "5284": {
       "name": "ヤマウ HD",
       "relation": "注文中",
-      "price": 2060.0,
-      "prev_close": 2038.0,
-      "date": "2026-12-22",
-      "time": null,
-      "spark": [],
-      "change_pct": 1.08
+      "price": 2084.0,
+      "prev_close": 2060.0,
+      "date": "2026-12-23",
+      "time": "09:05",
+      "spark": [
+        2084.0
+      ],
+      "change_pct": 1.17
     },
     "5714": {
       "name": "DOWA HD",
       "relation": "注文中",
-      "price": 7694.0,
+      "price": 7788.0,
       "prev_close": 7694.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:10",
       "spark": [
-        7694.0
+        7809.0,
+        7788.0
       ],
-      "change_pct": 0.0
+      "change_pct": 1.22
     },
     "5351": {
       "name": "品川リフラ",
       "relation": "注文中",
-      "price": 1855.0,
+      "price": 1874.0,
       "prev_close": 1855.0,
       "date": "2026-12-23",
-      "time": "09:00",
+      "time": "09:05",
       "spark": [
-        1855.0
+        1855.0,
+        1874.0
       ],
-      "change_pct": 0.0
+      "change_pct": 1.02
     },
     "1964": {
       "name": "中外炉工業",
       "relation": "注文中",
-      "price": 3985.0,
+      "price": 4015.0,
       "prev_close": 3985.0,
       "date": "2026-12-23",
-      "time": "09:00",
+      "time": "09:10",
       "spark": [
-        3985.0
+        4010.0,
+        4015.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.75
     },
     "9441": {
       "name": "ベルパーク",
@@ -347,38 +377,42 @@
     "7505": {
       "name": "扶桑電通",
       "relation": "注文中",
-      "price": 1734.0,
+      "price": 1736.0,
       "prev_close": 1734.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:05",
       "spark": [
-        1734.0
+        1734.0,
+        1736.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.12
     },
     "5288": {
       "name": "アジアパイル HD",
       "relation": "注文中",
-      "price": 1592.0,
+      "price": 1606.0,
       "prev_close": 1592.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:10",
       "spark": [
-        1592.0
+        1592.0,
+        1612.0,
+        1606.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.88
     },
     "4838": {
       "name": "スペースシャワーSKIYAKI HD",
       "relation": "注文中",
-      "price": 746.0,
+      "price": 756.0,
       "prev_close": 746.0,
       "date": "2026-12-23",
-      "time": "09:00",
+      "time": "09:05",
       "spark": [
-        746.0
+        746.0,
+        756.0
       ],
-      "change_pct": 0.0
+      "change_pct": 1.34
     },
     "7481": {
       "name": "尾家産業",
@@ -393,58 +427,66 @@
     "3683": {
       "name": "サイバーリンクス",
       "relation": "コア候補",
-      "price": 939.0,
+      "price": 940.0,
       "prev_close": 939.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:05",
       "spark": [
-        939.0
+        940.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.11
     },
     "6332": {
       "name": "月島 HD",
       "relation": "コア候補",
-      "price": 2564.0,
+      "price": 2571.0,
       "prev_close": 2564.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:10",
       "spark": [
-        2564.0
+        2573.0,
+        2570.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.27
     },
     "3392": {
       "name": "デリカフーズ HD",
       "relation": "コア候補",
       "price": 724.0,
-      "prev_close": 720.0,
-      "date": "2026-12-22",
-      "time": null,
-      "spark": [],
-      "change_pct": 0.56
+      "prev_close": 724.0,
+      "date": "2026-12-23",
+      "time": "09:05",
+      "spark": [
+        724.0,
+        724.0
+      ],
+      "change_pct": 0.0
     },
     "9029": {
       "name": "ヒガシ HD",
       "relation": "コア候補",
-      "price": 1726.0,
-      "prev_close": 1714.0,
-      "date": "2026-12-22",
-      "time": null,
-      "spark": [],
-      "change_pct": 0.7
+      "price": 1744.0,
+      "prev_close": 1726.0,
+      "date": "2026-12-23",
+      "time": "09:05",
+      "spark": [
+        1726.0,
+        1744.0
+      ],
+      "change_pct": 1.04
     },
     "9753": {
       "name": "アイエックス・ナレッジ",
       "relation": "コア候補",
-      "price": 1394.0,
+      "price": 1411.0,
       "prev_close": 1394.0,
       "date": "2026-12-23",
-      "time": "09:00",
+      "time": "09:05",
       "spark": [
-        1394.0
+        1394.0,
+        1411.0
       ],
-      "change_pct": 0.0
+      "change_pct": 1.22
     },
     "2924": {
       "name": "イフジ産業",
@@ -459,50 +501,57 @@
     "8934": {
       "name": "サンフロンティア不動産",
       "relation": "コア候補",
-      "price": 2363.0,
+      "price": 2373.0,
       "prev_close": 2363.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:10",
       "spark": [
-        2363.0
+        2363.0,
+        2373.0,
+        2373.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.42
     },
     "8850": {
       "name": "スターツコーポレーション",
       "relation": "コア候補",
-      "price": 4560.0,
+      "price": 4570.0,
       "prev_close": 4560.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:10",
       "spark": [
-        4560.0
+        4560.0,
+        4565.0,
+        4570.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.22
     },
     "8154": {
       "name": "加賀電子",
       "relation": "コア候補",
-      "price": 5310.0,
+      "price": 5390.0,
       "prev_close": 5310.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:10",
       "spark": [
-        5310.0
+        5310.0,
+        5390.0,
+        5390.0
       ],
-      "change_pct": 0.0
+      "change_pct": 1.51
     },
     "2270": {
       "name": "雪印メグミルク",
       "relation": "コア候補",
-      "price": 3225.0,
+      "price": 3235.0,
       "prev_close": 3225.0,
       "date": "2026-12-23",
-      "time": "09:01",
+      "time": "09:10",
       "spark": [
-        3225.0
+        3235.0,
+        3235.0
       ],
-      "change_pct": 0.0
+      "change_pct": 0.31
     }
   }
 }
